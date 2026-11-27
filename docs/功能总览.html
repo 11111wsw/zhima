@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>忆卡 YiKa · 功能总览</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    color: #1a1a1a;
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+
+  /* 封面 */
+  .cover {
+    height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+  }
+  .cover .kicker { font-size: 11pt; color: #6b7280; letter-spacing: 2px; margin-bottom: 6mm; }
+  .cover h1 { font-size: 34pt; margin: 0 0 4mm; letter-spacing: 1px; }
+  .cover .sub { font-size: 13pt; color: #374151; line-height: 1.9; }
+  .cover .meta { margin-top: 16mm; font-size: 9.5pt; color: #6b7280; border-top: 1px solid #d1d5db; padding-top: 4mm; }
+  .cover .badge {
+    display: inline-block; font-size: 9pt; color: #1f6feb;
+    border: 1px solid #bfdbfe; background: #eff6ff;
+    border-radius: 3mm; padding: 1mm 3mm; margin-right: 2mm;
+  }
+
+  h2 {
+    font-size: 15pt; margin: 0 0 3mm; padding-bottom: 1.5mm;
+    border-bottom: 1.5px solid #1f6feb; color: #111827;
+    page-break-after: avoid;
+  }
+  h2 .num { color: #1f6feb; margin-right: 2mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: #111827; page-break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+
+  section { page-break-inside: auto; }
+  section.page-break { page-break-before: always; }
+
+  table {
+    width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 2mm 0 4mm;
+    page-break-inside: avoid;
+  }
+  th, td { border: 0.4pt solid #cbd5e1; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  td.k { width: 32%; font-weight: 600; color: #111827; }
+
+  .note {
+    background: #f8fafc; border-left: 3px solid #1f6feb;
+    padding: 2.5mm 3mm; margin: 3mm 0; font-size: 9.5pt; color: #334155;
+    page-break-inside: avoid;
+  }
+  .warn {
+    background: #fffbeb; border-left: 3px solid #d29922;
+    padding: 2.5mm 3mm; margin: 3mm 0; font-size: 9.5pt; color: #713f12;
+    page-break-inside: avoid;
+  }
+  .flow { display: flex; gap: 2mm; align-items: stretch; margin: 3mm 0 4mm; page-break-inside: avoid; }
+  .flow .step {
+    flex: 1; border: 0.4pt solid #cbd5e1; border-radius: 2mm;
+    padding: 2.5mm; font-size: 9pt; background: #f8fafc;
+  }
+  .flow .step b { display: block; color: #1f6feb; margin-bottom: 1mm; font-size: 9.5pt; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0; }
+  .card {
+    border: 0.4pt solid #cbd5e1; border-radius: 2mm; padding: 3mm;
+    page-break-inside: avoid; background: #fff;
+  }
+  .card h4 { margin: 0 0 1.5mm; font-size: 10.5pt; color: #111827; }
+  .card p { font-size: 9pt; color: #475569; margin: 0; }
+  .tag { font-size: 8pt; color: #1f6feb; border: 1px solid #bfdbfe; border-radius: 2mm; padding: 0.3mm 1.5mm; }
+  .tag.local { color: #15803d; border-color: #bbf7d0; }
+  .tag.ai { color: #7c3aed; border-color: #ddd6fe; }
+  code { background: #f1f5f9; padding: 0.3mm 1.2mm; border-radius: 1mm; font-size: 9pt; }
+  .footnote { font-size: 8.5pt; color: #6b7280; margin-top: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ 封面 ============ -->
+<div class="cover">
+  <div class="kicker">YIKA · 医学学习工具</div>
+  <h1>忆卡 YiKa</h1>
+  <div class="sub">
+    把「读教材 → 做卡片 → 复习」压成一条流水线。<br />
+    本地优先、默认离线；资料在你自己的机器上。
+  </div>
+  <div style="margin-top:8mm">
+    <span class="badge">零网络可用</span>
+    <span class="badge">公式矢量渲染</span>
+    <span class="badge">术语归一</span>
+    <span class="badge">可选 AI 增强</span>
+  </div>
+  <div class="meta">
+    功能总览 · 版本 1.0.0 · 生成于 <span id="today"></span><br />
+    覆盖 12 个功能模块与全部基础能力，含实测结果与已知边界。
+  </div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2><span class="num">01</span>它是什么，不是什么</h2>
+  <p><b>它是什么：</b>一个面向医学生的本地学习工具。在同一个界面里读 PDF、就地制卡、按算法复习，
+  卡片带着出处（哪本书、第几页），复习时能解释「为什么现在出现这张卡」。</p>
+  <p><b>它不是什么：</b>不是大号 Anki，也不是在线平台。第一版没有账号、没有云同步、没有社交、
+  没有成就徽章，也没有「连续打卡」这类压力机制。</p>
+  <table>
+    <tr><td class="k">数据位置</td><td><code>%APPDATA%\YiKa</code>（SQLite + PDF + 图片 + 快照），全部在本机</td></tr>
+    <tr><td class="k">网络行为</td><td>首次启动<b>不发起任何请求</b>。只有在「设置 → AI 接入」里主动填了接口并开启后，AI 功能才会联网</td></tr>
+    <tr><td class="k">典型一天</td><td>导入一章 PDF → 自动出候选卡 → 校验箱过审 → 复习到期卡 → 周末看一次周报</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2><span class="num">02</span>主流程：四步走完一轮</h2>
+  <div class="flow">
+    <div class="step"><b>① 导入</b>拖入 PDF，解析文字层、统计词频、生成候选卡</div>
+    <div class="step"><b>② 校验</b>候选卡进「校验」箱，人工过审后才入库</div>
+    <div class="step"><b>③ 复习</b>看一遍 / 背一遍 / 考一遍，按 FSRS 排下次到期</div>
+    <div class="step"><b>④ 复盘</b>错题本 + 根因聚类 + 周报，告诉你该改什么</div>
+  </div>
+  <div class="note">
+    <b>设计原则：</b>制卡成本每降一半，牌库规模就翻一倍。所以「导入即出候选卡」和「过审台全键盘操作」是这套流程的重点——
+    做 30 张卡就放弃的工具，问题从来不在复习算法上。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="page-break">
+  <h2><span class="num">03</span>基础功能</h2>
+
+  <h3>导入与查词</h3>
+  <table>
+    <tr><td class="k">PDF 导入</td><td>解析文字层；同一文件按哈希去重，重复导入不重复解析。<b>图谱页 / 扫描页</b>不认字，直接整页做成图片卡</td></tr>
+    <tr><td class="k">长篇分章</td><td>按页眉的「第 N 章 / Chapter N / 1.2 标题 / 绪论 / 参考文献」切章节；查词页可只看某一章，七百页的书也能一章一章做卡</td></tr>
+    <tr><td class="k">中文分词</td><td>jieba 上叠约 470 条医学词条，「慢性阻塞性肺疾病急性加重期」这类不会再被切碎；半角全角混排按同一词归并</td></tr>
+    <tr><td class="k">自动制卡</td><td>导入后按词频取 <b>Top 50</b> 术语，正面=术语、背面=书中例句（带页码），全部进校验箱待审，<b>不直接进牌组</b></td></tr>
+    <tr><td class="k">查词</td><td>按频次/页码浏览词条与例句；点例句跳到 PDF 对应页并高亮；可单个制卡</td></tr>
+    <tr><td class="k">阅读器</td><td>就地选词按 <code>Ctrl+D</code> 成卡；划词位置连着卡片一起存</td></tr>
+  </table>
+
+  <h3>牌组与卡片</h3>
+  <table>
+    <tr><td class="k">卡型（六种）</td><td>文本 · 图片 · 对比表 · 选择题 · 病例 · 图片遮挡</td></tr>
+    <tr><td class="k">公式</td><td><code>$…$</code> / <code>$$…$$</code> / <code>\(…\)</code> / <code>\[…\]</code> 四种写法都认；KaTeX 按需加载，没公式的页面不请求</td></tr>
+    <tr><td class="k">图片遮挡</td><td>在图上拖框圈选，坐标存<b>百分比</b>（换窗口尺寸不错位）；三种揭晓模式 + 每区独立标签</td></tr>
+    <tr><td class="k">多归属</td><td>一张卡可同时挂到多个目录节点（如「内科-心衰」和「药理-利尿剂」）</td></tr>
+    <tr><td class="k">版本与撤销</td><td>每次改动留历史，单卡可回滚；删除走待删区，可撤销</td></tr>
+  </table>
+
+  <h3>复习</h3>
+  <table>
+    <tr><td class="k">三种强度</td><td><b>看一遍</b>（不计分，← → 翻卡）· <b>背一遍</b>（自己想，再自评）· <b>考一遍</b>（限时，只判对错）</td></tr>
+    <tr><td class="k">四档评分</td><td>忘记 / 困难 / 一般 / 简单，键位 <code>Z X C V</code>；<code>Ctrl+Z</code> 可连击撤销</td></tr>
+    <tr><td class="k">算法</td><td>新卡走 FSRS-4.5（稳定性/难度落库）；旧卡继续 SM-2。<code>I</code> 键摊开「为什么现在出现」：上次评分、当前间隔、难度、检索可及度</td></tr>
+    <tr><td class="k">范围</td><td>到期 / 新卡 / 错题 / 随机 / 图片卡；计数只统计当前牌组，不会拿全局数字骗你</td></tr>
+    <tr><td class="k">断点续</td><td>中断可恢复：同模式同范围接着上次继续</td></tr>
+  </table>
+
+  <h3>校验箱（过审台）</h3>
+  <ul>
+    <li>三栏：卡片预览 / 来源原文 / 判定面板；队列虚拟滚动</li>
+    <li>全键盘：<code>Space</code> 保留 · <code>X</code> 删 · <code>E</code> 编辑 · <code>S</code> 看原文 · <code>D</code> 稍后 · <code>J/K</code> 移动 · <code>Shift+单击</code> 区间选 · <code>Ctrl+A</code> 全选 · <code>U</code> 撤销</li>
+    <li>风险标记：含数字未校验 / 一卡多问 / 无出处（按风险降序，默认先看最危险的）</li>
+    <li>「保留」就是把草稿转正写进所选牌组——<b>核验后入库</b>的那一步</li>
+  </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="page-break">
+  <h2><span class="num">04</span>复盘：错题、根因、周报</h2>
+
+  <h3>错题本</h3>
+  <ul>
+    <li>按次数 / 时间 / 章节 / 标签四种视角；每条可点开看详情（正反面 + 逐条错误时间线 + 一键「练这张卡」）</li>
+    <li>顽固卡（leech）：同一张卡累计忘记达阈值自动进来，提供改写 / 拆卡 / 暂停 / 删除四个动作</li>
+  </ul>
+
+  <h3>根因聚类 <span class="tag local">本地</span></h3>
+  <p>不是告诉你「错了 40 张」，而是告诉你「这几张反复错，共同点是什么」。三个维度交叉，<b>不用文本相似度</b>：
+  术语实体 × 字段类型（剂量/禁忌/分级/机制/适应证/时限）× 错误次数。</p>
+  <table>
+    <tr><td class="k">强信号</td><td>同实体 + 同字段错 ≥3 次 →「呋塞米的剂量部分反复错」</td></tr>
+    <tr><td class="k">系统性</td><td>同字段跨 ≥4 个实体都错 →「剂量类卡片整体不牢」</td></tr>
+    <tr><td class="k">整块缺失</td><td>同实体跨 ≥2 个方面都错 →「这个药整体不熟」</td></tr>
+  </table>
+  <p class="footnote">每条结论都带着具体卡号（可点开）；拿不出卡号的结论一律不输出。错题少于 20 张时直接说「先攒一攒」，
+  不硬给假结论。任一条可以标「这条不对」，之后不再出现。</p>
+
+  <h3>周报 <span class="tag local">本地</span></h3>
+  <ul>
+    <li>只回答三个问题：这周最值得改的一件事（<b>有且只有一条</b>）· 哪块在退化 · 下周做什么（三条可一键开始）</li>
+    <li>正文 ≤ 300 字；措辞不指责（「这周有 4 天没打开」而不是「你只复习了 3 天」）</li>
+    <li>这周完全没用 → 不出报告，只说「从 5 张开始」；错误事件少于 20 条 → 明说样本不够</li>
+  </ul>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="page-break">
+  <h2><span class="num">05</span>AI 增强（可选，需自己接入）</h2>
+  <div class="warn">
+    <b>接入方式：</b>设置 → AI 接入 → 填 OpenAI 兼容的接口地址、模型名、API Key → 测试连通。
+    Key 只写本机 <code>config.json</code>，不随任何导出物外发。<b>不接入时下面全部功能不出现，基础功能完全不受影响。</b>
+    预算闸门：单任务 5 万 token / 单月 200 万 token，超限直接停下并提示，不会静默扣费。
+  </div>
+
+  <h3>22 · 出处反驳 <span class="tag ai">AI</span></h3>
+  <p>每张卡回到来源原文找证据句，四种判定：<b>有出处 / 部分 / 无出处（疑似幻觉）/ 未绑定原文</b>。
+  默认走本地原文匹配（零网络）；接入模型后走 AI 核对，并且<b>把模型给的引用再拿回原文逐字校验</b>，对不上就降级——
+  这是防假引用最关键的一步。成本控制：只对高风险卡（含数字 / 首选 / 禁忌 / 最常见）逐条核对，普通卡抽样 10%。</p>
+
+  <h3>25 · 干扰项工厂 <span class="tag local">本地规则</span></h3>
+  <p>把一张事实卡变成单选题：1 正确 + 3 干扰，正确答案位置随机。干扰项<b>优先取自库内同类卡的真实要素</b>
+  （剂量 / 途径 / 分级 / 时限），每条都标来源卡号与「为什么错」；从不凭空编药名或数字。满意就存进校验箱过审。</p>
+
+  <h3>21 · 术语归一 <span class="tag local">本地</span></h3>
+  <p>同义词 / 缩写 / 中英文 / 旧称 → 标准名。输入「心梗」会先归一到标准词，再把该实体的<b>全部别名</b>
+  （AMI / myocardial infarction / 急性心肌梗死）一起搜。归一<b>不改卡片原文</b>，只维护一个实体字段；
+  支持新建 / 重命名 / 加别名 / 合并两个标准词 / 重算全库实体。</p>
+
+  <h3>37 · 费曼模式 <span class="tag ai">AI</span></h3>
+  <p>你用自己的话讲一遍，它挑错。结果分四栏：<b>事实错 / 不精确 / 讲对了 / 漏掉的关键点</b>，并给一句具体正反馈。
+  措辞不同不算错；判「事实错」必须给出依据卡号，找不到相反表述时会明说「我也不敢断定」；一次最多挑 8 条。
+  如果某句话比卡片原文更好记，会提示你反写进卡片。</p>
+
+  <h3>39 · 多视角重问 <span class="tag ai">AI</span></h3>
+  <p>同一个知识点按<b>机制 / 鉴别 / 应用 / 后果</b>四个固定视角各出一题，解决「换个问法就答不上来」。
+  自检是程序做的：抽题干关键词算两两重合度，≥40% 判定「接近同义改写」要求重来；素材不足时明说，不硬凑。</p>
+
+  <h3>26 · 笔记转卡片 <span class="tag ai">AI</span></h3>
+  <p>粘自己的笔记（课堂速记 / 错题总结），转成卡片并<b>保留你的原始措辞</b>，不改写成教科书腔。
+  每张卡带置信度与依据原句（原句必须是笔记里的原话，否则丢弃）；置信度低于 50% 默认不勾选；
+  没有可考的点会返回 0 张，不硬凑；同一段笔记再次提交会提示「以前生成过 N 张」。</p>
+
+  <h3>36 · 病例推理链 <span class="tag ai">AI</span></h3>
+  <p>给主诉，你按临床路径一步步往下推。信息一层层给（现病史 / 既往史 / 查体 / 化验 / 影像，点哪个给哪个），
+  每条信息都标依据卡号。走偏时<b>先给提示而不是直接给答案</b>，连续两次才点破。开头强制标注「教学构造，非真实患者」。</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="page-break">
+  <h2><span class="num">06</span>输出与共享</h2>
+
+  <h3>16 · 打印与 PDF 复习册 <span class="tag local">本地</span></h3>
+  <table>
+    <tr><td class="k">速查册</td><td>双栏，左问题右答案，A4 单面约 30 张，适合「过一遍」</td></tr>
+    <tr><td class="k">填空卷</td><td>只印问题 + 三行书写留白，约 16 张/面，适合自测</td></tr>
+    <tr><td class="k">错题卷</td><td>只印错过的卡，按错误次数降序，每题标「错 N 次」</td></tr>
+  </table>
+  <ul>
+    <li>分页铁律：<b>一张卡不跨页</b>；表格跨页重复表头；每章强制换页（方便按章撕开）</li>
+    <li>页眉带标题与导出日期，页脚带页码与总张数；默认留 12mm 装订边</li>
+    <li>图片默认转灰度省墨（可勾「保留彩色」）；公式走矢量字形，8pt 下也不糊</li>
+    <li>导出为标准 PDF 1.4，老阅读器和手机都能开</li>
+  </ul>
+
+  <h3>28 · 共享牌组（.medpack）<span class="tag local">本地</span></h3>
+  <p>学长学姐传下来的东西，用一次性整包解决。包内只有：卡片内容 + 短引文（≤120 字）+ 页码 + 自己的图 + 术语别名表。</p>
+  <div class="note">
+    <b>版权边界写死在格式里：</b>包里<b>不含原文文件本身</b>。接收方没有那本书时卡片照常可用，来源显示「未绑定原文」，
+    之后拿到书可以批量补绑页码。
+  </div>
+  <ul>
+    <li>导入前给预览：多少张、哪些章节、含图几张、多少张接收方没有原文、与本地重复几张</li>
+    <li>导入是<b>合并而非覆盖</b>：内容一致的卡跳过并计数；相近但不相同的两份都保留</li>
+    <li>原作者信息写进每张卡，接收方改不掉</li>
+    <li>损坏包 / 格式过新 → 直接拒绝并说明原因，不做「尽力导入」</li>
+  </ul>
+
+  <h3>19 · 可视化卡型编辑器 <span class="tag local">本地</span></h3>
+  <p>不用写一行 HTML/CSS 也能做出复杂版面。放弃自由画布（一换屏幕就崩），用<b>约束布局</b>：
+  行 / 列 / 表格 / 图片 / 公式 / 字段六种元素，嵌套最多 3 层。</p>
+  <ul>
+    <li>做的是「这一类卡的模板」而不是「这一张卡的版面」：改一次模板，所有用它的卡一起变</li>
+    <li>双宽度实时预览（手机 375px / 桌面 1440px 并排）</li>
+    <li>模板正被 N 张卡使用时改它会提示影响范围，支持「另存为新模板」</li>
+    <li>缺图显示占位框、公式写错显示原始 LaTeX，都不白屏</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="page-break">
+  <h2><span class="num">07</span>数据、安全与兼容</h2>
+  <table>
+    <tr><td class="k">本地优先</td><td>数据主存在本机 SQLite；复习路径零网络请求</td></tr>
+    <tr><td class="k">快照</td><td>自动快照 + 手动快照；单卡可回滚到历史版本</td></tr>
+    <tr><td class="k">备份</td><td>一键备份 / 恢复整个数据目录</td></tr>
+    <tr><td class="k">apkg 双向</td><td>可导入 Anki 包（字段清洗、图片落地、cloze 转成挖空文本卡）；可导出 Anki 包（含图片打包、表格/选择/病例按 HTML 展开）</td></tr>
+    <tr><td class="k">术语回溯</td><td>改了归一表，全库卡片的实体归属可一键重算——不改原文，只更新那一个字段</td></tr>
+    <tr><td class="k">AI 审计</td><td>每次模型调用落 <code>ai_runs</code>（类型/状态/token/错误），设置页可看本月用量；AI 输出只进建议表与校验箱，<b>不直接改业务数据</b></td></tr>
+  </table>
+
+  <h2 style="margin-top:8mm"><span class="num">08</span>现在还不做 / 已知边界</h2>
+  <table>
+    <tr><td class="k">不做的</td><td>词典释义与发音、学习统计图表与热力图、日语分词、云同步与账号、移动端、插件系统、AnkiConnect、批量导入 Markdown/CSV、OCR（扫描件只做图片卡，不认字）</td></tr>
+    <tr><td class="k">图片相关</td><td>支持图片卡与图片遮挡卡；不做自动识别器官边界</td></tr>
+    <tr><td class="k">公式</td><td>未接 mhchem（<code>\ce{}</code> 化学式）</td></tr>
+    <tr><td class="k">apkg 细节</td><td>未生成 Anki 原生 cloze / 图片遮挡 note type（导出为「图 + 区域文字」）；未导入 Anki 复习历史</td></tr>
+    <tr><td class="k">AI 依赖</td><td>出处反驳的 AI 模式、费曼、多视角、笔记转卡、病例推理需要你自己接入模型；未接入时这些入口会明确提示，不会静默失败</td></tr>
+    <tr><td class="k">打印</td><td>自定义模板、装订成 A5 小册子、按页码自动生成索引尚未做</td></tr>
+  </table>
+
+  <div class="note" style="margin-top:6mm">
+    <b>一句话总结：</b>把「读、做卡、复习、复盘、输出」压进同一个本地工具里，
+    所有 AI 产出都进入待审队列而不是直接改你的牌库——<b>可信优先于智能</b>。
+  </div>
+</section>
+
+<script>
+  document.getElementById('today').textContent = new Date().toLocaleDateString('zh-CN')
+</script>
+</body>
+</html>

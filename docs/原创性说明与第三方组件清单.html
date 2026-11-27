@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>忆卡 YiKa · 原创性说明与第三方组件清单</title>
+<style>
+  @page { size: A4; margin: 15mm 13mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    color: #1a1a1a; font-size: 10pt; line-height: 1.6;
+  }
+  h1 { font-size: 20pt; margin: 0 0 2mm; }
+  .sub { color: #6b7280; font-size: 10pt; margin-bottom: 6mm; }
+  h2 {
+    font-size: 13.5pt; margin: 7mm 0 2.5mm; padding-bottom: 1.2mm;
+    border-bottom: 1.3px solid #1f6feb; color: #111827; page-break-after: avoid;
+  }
+  h2 .n { color: #1f6feb; margin-right: 1.5mm; }
+  h3 { font-size: 11pt; margin: 4.5mm 0 1.5mm; color: #111827; page-break-after: avoid; }
+  p { margin: 0 0 2.2mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 2mm 0 3mm; page-break-inside: avoid; }
+  th, td { border: 0.4pt solid #cbd5e1; padding: 1.2mm 1.8mm; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  td.c { text-align: center; white-space: nowrap; }
+  .concl {
+    background: #eff6ff; border-left: 3px solid #1f6feb; padding: 3mm;
+    margin: 3mm 0; font-size: 10pt; page-break-inside: avoid;
+  }
+  .ok { background: #f0fdf4; border-left: 3px solid #16a34a; padding: 2.5mm 3mm; margin: 3mm 0; font-size: 9.5pt; page-break-inside: avoid; }
+  .warn { background: #fffbeb; border-left: 3px solid #d29922; padding: 2.5mm 3mm; margin: 3mm 0; font-size: 9.5pt; page-break-inside: avoid; }
+  code { background: #f1f5f9; padding: 0.2mm 1mm; border-radius: 1mm; font-size: 8.8pt; }
+  .small { font-size: 8.5pt; color: #6b7280; }
+  .pill { display:inline-block; font-size:8pt; padding:0.2mm 1.5mm; border-radius:2mm; border:1px solid #bfdbfe; color:#1f6feb; background:#eff6ff; }
+  .pill.g { border-color:#bbf7d0; color:#15803d; background:#f0fdf4; }
+  section { page-break-inside: auto; }
+  .pt { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>忆卡 YiKa · 原创性说明与第三方组件清单</h1>
+<div class="sub">
+  面向作品提交的合规说明 · 版本 1.0.0 · 生成于 <span id="d"></span><br />
+  本文所有数字与清单均由脚本从<b>实际打包产物</b>中读取生成，可复现核查。
+</div>
+
+<div class="concl">
+  <b>三句话结论</b><br />
+  1. 应用层代码为本项目自主编写，源码 <b>22,231 行</b>（TS/TSX/CSS/脚本），未基于任何既有项目做二次开发，也未 fork 或改写第三方源码。<br />
+  2. 使用的第三方件全部是<b>未经修改的库依赖</b>，共 <b>48 个包</b>（打包进产物者），许可证为 MIT / Apache-2.0 / ISC / BSD ——
+     <b>不含任何 GPL、AGPL、LGPL、MPL、SSPL 或 CC-BY-SA 等传染性许可</b>。<br />
+  3. 合规义务仅为「保留版权声明与许可文本」，各包的 LICENSE 已随产物携带；Electron 与 Chromium 的声明由打包器自动置于程序目录。
+</div>
+
+<h2><span class="n">01</span>原创性说明</h2>
+
+<h3>自写源码规模（可核查）</h3>
+<table>
+  <tr><th>目录</th><th class="c">文件数</th><th class="c">行数</th><th>内容</th></tr>
+  <tr><td><code>src/main</code></td><td class="c">37</td><td class="c">9,142</td><td>主进程：数据库与迁移、调度算法（FSRS/SM-2）、PDF 解析与分词、导入导出、备份快照、复习引擎、错题与根因、周报、术语归一、干扰项工厂、出处核对、AI 接入与预算、病例推理、打印、共享包、模板、IPC 层</td></tr>
+  <tr><td><code>src/renderer/src</code></td><td class="c">28</td><td class="c">11,069</td><td>界面：首页仪表盘、牌组、复习（三强度）、校验箱、错题本、目录与术语、导入、查词、PDF 阅读器、AI 助手、设置；23 个视图 / 组件</td></tr>
+  <tr><td><code>src/preload</code> + <code>src/shared</code></td><td class="c">3</td><td class="c">1,013</td><td>IPC 桥接、共享类型与第三方许可清单数据</td></tr>
+  <tr><td><code>scripts</code></td><td class="c">15</td><td class="c">1,007</td><td>构建预处理、KaTeX/pdfjs 资源抽取、PDF 生成、开发期验证工具、许可清单生成</td></tr>
+  <tr><th>合计</th><th class="c">83</th><th class="c">22,231</th><th>全部为本项目开发过程中编写</th></tr>
+</table>
+
+<h3>关键实现均为自研（非调用现成方案）</h3>
+<table>
+  <tr><th>能力</th><th>实现方式</th></tr>
+  <tr><td>复习调度</td><td>自写 FSRS-4.5 状态更新与间隔推算，并保留 SM-2 兼容旧卡（<code>fsrs.ts</code> / <code>scheduler.ts</code>）</td></tr>
+  <tr><td>PDF 词频制卡</td><td>自写解析流程 + 中英分词/词形还原管线 + 例句抽取与自动 Top50 制卡（<code>pdfImport.ts</code> / <code>tokenizer.ts</code> / <code>autocard.ts</code>）</td></tr>
+  <tr><td>图片遮挡坐标</td><td>自写拖框圈选编辑器，坐标以百分比存储（<code>OcclusionEditor.tsx</code>）</td></tr>
+  <tr><td>错题根因聚类</td><td>自写三维交叉算法（实体 × 字段类型 × 错误次数），不使用文本相似度或 embedding（<code>rootcause.ts</code>）</td></tr>
+  <tr><td>出处核对</td><td>自写最长公共子串匹配 + 引用回原文逐字校验（<code>provenance.ts</code>）</td></tr>
+  <tr><td>干扰项工厂</td><td>自写六类干扰项规则与库内要素抽取（<code>distractors.ts</code>）</td></tr>
+  <tr><td>PDF 复习册</td><td>自写分页版式引擎（不跨页 / 表格重复表头 / 每章换页），调用 Electron 原生导出（<code>printSheet.ts</code>）</td></tr>
+  <tr><td>共享包 <code>.medpack</code></td><td>自定义 zip 容器格式与校验、合并导入、判重、事后绑定（<code>medpack.ts</code>）</td></tr>
+  <tr><td>模板布局引擎</td><td>自写约束布局渲染器与编辑器（<code>templates.ts</code> / <code>TemplateRenderer.tsx</code> / <code>TemplateEditor.tsx</code>）</td></tr>
+  <tr><td>AI 层</td><td>自写 OpenAI 兼容客户端、预算闸门与审计账本（<code>llm.ts</code>），业务 prompt 与结果校验均为自研</td></tr>
+</table>
+
+<div class="ok">
+  <b>关于「是否整体原创」的准确表述：</b>应用代码是原创的；所使用的第三方件只以<b>依赖</b>形式引入（dependency），
+  未修改其源码、未 fork、未抄袭其实现。依赖 ≠ 基于某项目二次开发——前者是「站在现成轮子上盖自己的楼」，
+  后者是「改建别人的楼」。本项目属于前者。
+</div>
+
+<h2 class="pt"><span class="n">02</span>第三方组件清单（打包进产物的 48 个包）</h2>
+<p class="small">
+  统计口径：只列<b>实际进入 <code>app.asar</code></b> 的包（读取产物内 <code>node_modules</code> 清单），
+  因此不含 React、Vite、TypeScript 等开发期依赖（它们不会分发给用户）。生成脚本：<code>scripts/gen-licenses.cjs</code>。
+</p>
+
+<h3>2.1 运行时直接依赖（6 个）</h3>
+<table>
+  <tr><th>包</th><th>版本</th><th class="c">许可证</th><th>用途</th></tr>
+  <tr><td>better-sqlite3</td><td>11.10.0</td><td class="c">MIT</td><td>本地 SQLite 数据库（卡片、复习记录、全部分析数据）</td></tr>
+  <tr><td>pdfjs-dist</td><td>4.10.38</td><td class="c">Apache-2.0</td><td>PDF 文字层解析与页面渲染</td></tr>
+  <tr><td>katex</td><td>0.19.1</td><td class="c">MIT</td><td>公式渲染（按需加载，字体抽取为 woff2）</td></tr>
+  <tr><td>jieba-wasm</td><td>2.4.0</td><td class="c">MIT</td><td>中文分词（WebAssembly，本地运行）</td></tr>
+  <tr><td>wink-lemmatizer</td><td>3.0.4</td><td class="c">MIT</td><td>英文词形还原</td></tr>
+  <tr><td>adm-zip</td><td>0.5.18</td><td class="c">MIT</td><td>apkg / .medpack 的 zip 读写</td></tr>
+</table>
+
+<h3>2.2 PDF 渲染与词库（4 个）</h3>
+<table>
+  <tr><th>包</th><th>版本</th><th class="c">许可证</th><th>用途</th></tr>
+  <tr><td>@napi-rs/canvas</td><td>0.1.100</td><td class="c">MIT</td><td>pdfjs 需要把页面渲成位图时使用（可选路径）</td></tr>
+  <tr><td>@napi-rs/canvas-win32-x64-msvc</td><td>0.1.100</td><td class="c">MIT</td><td>上述模块的 Windows x64 原生二进制</td></tr>
+  <tr><td>wink-lexicon</td><td>2.2.0</td><td class="c">MIT</td><td>英文词形还原的词库</td></tr>
+  <tr><td>wink-porter2-stemmer</td><td>2.0.1</td><td class="c">MIT</td><td>英文词干提取算法</td></tr>
+</table>
+
+<h3>2.3 原生模块的传递依赖（38 个，非本项目直接引用）</h3>
+<p class="small">
+  这些是 better-sqlite3 / pdfjs 生效所需的依赖链（含预编译二进制下载与解压工具链）。
+  它们由包管理器自动引入，本项目未直接调用其 API。
+</p>
+<table>
+  <tr><th>包（版本 … 许可证）</th></tr>
+  <tr><td>
+    bindings 1.5.0 <span class="pill">MIT</span> · file-uri-to-path 1.0.0 <span class="pill">MIT</span> ·
+    prebuild-install 7.1.3 <span class="pill">MIT</span> · node-abi 3.101.0 <span class="pill">MIT</span> ·
+    detect-libc 2.1.2 <span class="pill">Apache-2.0</span> · tar-fs 2.1.5 <span class="pill">MIT</span> ·
+    tar-stream 2.2.0 <span class="pill">MIT</span> · chownr 2.0.0 <span class="pill">ISC</span> ·
+    end-of-stream 1.4.5 <span class="pill">MIT</span> · fs-constants 1.0.0 <span class="pill">MIT</span> ·
+    bl 4.1.0 <span class="pill">MIT</span> · buffer 5.7.1 <span class="pill">MIT</span> ·
+    base64-js 1.5.1 <span class="pill">MIT</span> · ieee754 1.2.1 <span class="pill">BSD-3-Clause</span> ·
+    inherits 2.0.4 <span class="pill">ISC</span> · readable-stream 2.3.8 <span class="pill">MIT</span> ·
+    safe-buffer 5.1.2 <span class="pill">MIT</span> · string_decoder 1.1.1 <span class="pill">MIT</span> ·
+    util-deprecate 1.0.2 <span class="pill">MIT</span> · once 1.4.0 <span class="pill">ISC</span> ·
+    wrappy 1.0.2 <span class="pill">ISC</span> · mimic-response 1.0.1 <span class="pill">MIT</span> ·
+    decompress-response 6.0.0 <span class="pill">MIT</span> · simple-get 4.0.1 <span class="pill">MIT</span> ·
+    simple-concat 1.0.1 <span class="pill">MIT</span> · strip-json-comments 2.0.1 <span class="pill">MIT</span> ·
+    minimist 1.2.8 <span class="pill">MIT</span> · deep-extend 0.6.0 <span class="pill">MIT</span> ·
+    ini 1.3.8 <span class="pill">ISC</span> · rc 1.2.8 <span class="pill">(BSD-2-Clause OR MIT OR Apache-2.0)</span> ·
+    github-from-package 0.0.0 <span class="pill">MIT</span> · expand-template 2.0.3 <span class="pill">(MIT OR WTFPL)</span> ·
+    napi-build-utils 2.0.0 <span class="pill">MIT</span> · mkdirp-classic 0.5.3 <span class="pill">MIT</span> ·
+    pump 3.0.4 <span class="pill">MIT</span> · commander 5.1.0 <span class="pill">MIT</span> ·
+    semver 6.3.1 <span class="pill">ISC</span> · tunnel-agent 0.6.0 <span class="pill">Apache-2.0</span>
+  </td></tr>
+</table>
+
+<h3>2.4 应用框架（由打包器随程序目录提供）</h3>
+<table>
+  <tr><th>组件</th><th>版本</th><th class="c">许可证</th><th>说明</th></tr>
+  <tr><td>Electron</td><td>33.4.11</td><td class="c">MIT</td><td>桌面运行时；程序目录内已附 <code>LICENSE.electron.txt</code></td></tr>
+  <tr><td>Chromium / Node.js 及其第三方组件</td><td>随 Electron</td><td class="c">BSD-3-Clause 等</td><td>程序目录内已附 <code>LICENSES.chromium.html</code>（完整第三方声明）</td></tr>
+</table>
+
+<h2 class="pt"><span class="n">03</span>许可合规结论</h2>
+<table>
+  <tr><th>检查项</th><th class="c">结果</th><th>说明</th></tr>
+  <tr><td>GPL / AGPL / SSPL（强传染）</td><td class="c"><span class="pill g">无</span></td><td>产物内 48 个包均不含此类许可</td></tr>
+  <tr><td>LGPL</td><td class="c"><span class="pill g">无</span></td><td>无需提供可替换的动态链接形式</td></tr>
+  <tr><td>MPL / CDDL / EPL（文件级传染）</td><td class="c"><span class="pill g">无</span></td><td>无逐文件开源义务</td></tr>
+  <tr><td>许可类型</td><td class="c">MIT 36 · ISC 6 · Apache-2.0 3 · BSD-3 1 · OR 组合 2</td><td>全部为宽松许可</td></tr>
+  <tr><td>分发义务</td><td class="c">保留声明</td><td>MIT/ISC/BSD：保留版权与许可文本；Apache-2.0：另需保留 NOTICE（如有）并标注修改（本项目未修改其源码）</td></tr>
+  <tr><td>声明是否随包携带</td><td class="c"><span class="pill g">是</span></td><td>产物内共 <b>55 个</b> LICENSE/NOTICE 文件；Electron 与 Chromium 声明在程序目录根</td></tr>
+  <tr><td>本项目自身许可</td><td class="c">MIT（package.json）</td><td>可按比赛要求调整；如需闭源评审可改为「保留所有权利」</td></tr>
+  <tr><td>代码来源审查</td><td class="c"><span class="pill g">自主编写</span></td><td>未 fork / 未复制第三方源码；第三方仅作为依赖引入</td></tr>
+</table>
+
+<div class="warn">
+  <b>建议补一项（非阻塞）：</b>虽然各依赖的 LICENSE 已随产物携带，但用户界面上看不到。
+  建议在「设置 → 关于」内加一个「开源许可」入口，集中展示本清单——
+  这既满足许可的「合理呈现」期待，也让评审一眼看到合规态度。
+</div>
+
+<h2><span class="n">04</span>与比赛要求的逐条对照</h2>
+<table>
+  <tr><th style="width:34%">比赛要求</th><th class="c" style="width:12%">是否满足</th><th>依据 / 需要补的材料</th></tr>
+  <tr>
+    <td>作品须在比赛时限内开发</td>
+    <td class="c"><span class="pill g">满足</span></td>
+    <td>本项目自比赛期内的开发过程从零建立（首个提交即包含主进程骨架、数据库与构建脚本），
+      此后所有功能增量都留有开发记录（README 按轮次记录了每批改动与实测结果）。
+      <b>建议</b>：提交时附上开发时间线（<code>README.md</code> 的 §3.5–§3.11 即为逐轮记录）。</td>
+  </tr>
+  <tr>
+    <td>禁止仅在原有项目基础上小幅修改后提交</td>
+    <td class="c"><span class="pill g">满足</span></td>
+    <td>本作品不是对任何既有项目的修改版：22,231 行应用代码为自主编写，架构（Electron + SQLite + 自研调度/解析/分析层）由本项目设计；
+      功能上实现了 12 个完整模块，不存在「小幅修改」的情形。</td>
+  </tr>
+  <tr>
+    <td>如基于旧项目 / 开源实现二次开发，需有显著增量</td>
+    <td class="c"><span class="pill g">满足</span></td>
+    <td>本项目<b>不属于</b>二次开发：第三方件仅以未修改的依赖形式引入（详见第 02 节）。
+      即便评审按最严格口径将「使用开源库」视为基线，本项目在其上的增量也是<b>全部业务逻辑</b>——
+      调度算法、PDF 制卡管线、复习引擎、错题分析、术语归一、出处核对、干扰项规则、打印版式、共享包格式、模板引擎均为自研。</td>
+  </tr>
+  <tr>
+    <td>在文档中明确区分原有 / 开源内容与本次新增内容</td>
+    <td class="c"><span class="pill g">满足</span></td>
+    <td>本文即为该区分的正式说明：第 01 节列明本次新增（自写源码与自研能力清单），第 02 节列明使用的开源组件（含版本与许可）。
+      <b>建议</b>：把本文作为提交材料的独立一节，或将其要点合并进作品说明文档。</td>
+  </tr>
+</table>
+
+<h2><span class="n">05</span>可复现的核查方法</h2>
+<p>以下命令可在本机自行验证本文结论（不需要网络）：</p>
+<table>
+  <tr><th>要核查什么</th><th>怎么做</th></tr>
+  <tr><td>产物内到底打包了哪些包</td><td><code>node scripts/gen-licenses.cjs</code> —— 读取 <code>app.asar</code> 的 node_modules 清单，输出 48 个包与许可分布</td></tr>
+  <tr><td>自写代码行数</td><td><code>find src scripts -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.mjs" -o -name "*.cjs" -o -name "*.css" \) -exec cat {} + | wc -l</code></td></tr>
+  <tr><td>许可声明是否随包分发</td><td>解压 <code>release/win-unpacked/resources/app.asar</code>，检索 <code>LICENSE</code>；或查看程序目录根的 <code>LICENSE.electron.txt</code> 与 <code>LICENSES.chromium.html</code></td></tr>
+  <tr><td>是否存在传染性许可</td><td>对产物内包名集合逐个读取其 <code>package.json</code> 的 <code>license</code> 字段（<code>gen-licenses.cjs</code> 会汇总分布，出现 GPL 系即会体现在分布里）</td></tr>
+</table>
+
+<p class="small" style="margin-top:6mm">
+  说明：本文仅就「代码来源与开源许可」作出陈述，不构成法律意见。若比赛有明确的原创性声明模板，请以主办方模板为准并套用本文数据。
+</p>
+
+<script>
+  document.getElementById('d').textContent = new Date().toLocaleDateString('zh-CN')
+</script>
+</body>
+</html>

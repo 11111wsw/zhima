@@ -1,0 +1,311 @@
+{
+  "generatedAt": "2026-11-02T07:14:53.615Z",
+  "total": 46,
+  "distribution": {
+    "MIT": 34,
+    "Apache-2.0": 3,
+    "ISC": 6,
+    "BSD-3-Clause": 1,
+    "(BSD-2-Clause OR MIT OR Apache-2.0)": 1,
+    "(MIT OR WTFPL)": 1
+  },
+  "groups": [
+    {
+      "id": "runtime",
+      "label": "运行时直接依赖",
+      "note": "打包进应用、运行时会加载的库",
+      "packages": [
+        {
+          "name": "adm-zip",
+          "version": "0.5.18",
+          "license": "MIT",
+          "homepage": "https://github.com/cthackers/adm-zip"
+        },
+        {
+          "name": "better-sqlite3",
+          "version": "11.10.0",
+          "license": "MIT",
+          "homepage": "http://github.com/WiseLibs/better-sqlite3"
+        },
+        {
+          "name": "jieba-wasm",
+          "version": "2.4.0",
+          "license": "MIT",
+          "homepage": "https://github.com/fengkx/jieba-wasm#readme"
+        },
+        {
+          "name": "katex",
+          "version": "0.19.1",
+          "license": "MIT",
+          "homepage": "https://katex.org"
+        },
+        {
+          "name": "pdfjs-dist",
+          "version": "4.10.38",
+          "license": "Apache-2.0",
+          "homepage": "https://mozilla.github.io/pdf.js/"
+        },
+        {
+          "name": "wink-lemmatizer",
+          "version": "3.0.4",
+          "license": "MIT",
+          "homepage": "http://winkjs.org/"
+        }
+      ]
+    },
+    {
+      "id": "tokenizer",
+      "label": "分词 / 词形还原的词库",
+      "note": "英文词形还原所需的词典与词干算法",
+      "packages": [
+        {
+          "name": "wink-lexicon",
+          "version": "2.2.0",
+          "license": "MIT",
+          "homepage": "http://winkjs.org/"
+        },
+        {
+          "name": "wink-porter2-stemmer",
+          "version": "2.0.1",
+          "license": "MIT",
+          "homepage": "https://github.com/winkjs/wink-porter2-stemmer#readme"
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "label": "原生模块的传递依赖",
+      "note": "better-sqlite3 与 pdfjs 生效所需的构建/运行传递依赖（非本项目直接引用）",
+      "packages": [
+        {
+          "name": "bindings",
+          "version": "1.5.0",
+          "license": "MIT",
+          "homepage": "https://github.com/TooTallNate/node-bindings"
+        },
+        {
+          "name": "file-uri-to-path",
+          "version": "1.0.0",
+          "license": "MIT",
+          "homepage": "https://github.com/TooTallNate/file-uri-to-path"
+        },
+        {
+          "name": "prebuild-install",
+          "version": "7.1.3",
+          "license": "MIT",
+          "homepage": "https://github.com/prebuild/prebuild-install"
+        },
+        {
+          "name": "node-abi",
+          "version": "3.101.0",
+          "license": "MIT",
+          "homepage": "https://github.com/electron/node-abi#readme"
+        },
+        {
+          "name": "detect-libc",
+          "version": "2.1.2",
+          "license": "Apache-2.0",
+          "homepage": ""
+        },
+        {
+          "name": "tar-fs",
+          "version": "2.1.5",
+          "license": "MIT",
+          "homepage": "https://github.com/mafintosh/tar-fs"
+        },
+        {
+          "name": "tar-stream",
+          "version": "2.2.0",
+          "license": "MIT",
+          "homepage": "https://github.com/mafintosh/tar-stream"
+        },
+        {
+          "name": "chownr",
+          "version": "2.0.0",
+          "license": "ISC",
+          "homepage": ""
+        },
+        {
+          "name": "end-of-stream",
+          "version": "1.4.5",
+          "license": "MIT",
+          "homepage": "https://github.com/mafintosh/end-of-stream"
+        },
+        {
+          "name": "fs-constants",
+          "version": "1.0.0",
+          "license": "MIT",
+          "homepage": "https://github.com/mafintosh/fs-constants"
+        },
+        {
+          "name": "bl",
+          "version": "4.1.0",
+          "license": "MIT",
+          "homepage": "https://github.com/rvagg/bl"
+        },
+        {
+          "name": "buffer",
+          "version": "5.7.1",
+          "license": "MIT",
+          "homepage": "https://github.com/feross/buffer"
+        },
+        {
+          "name": "base64-js",
+          "version": "1.5.1",
+          "license": "MIT",
+          "homepage": "https://github.com/beatgammit/base64-js"
+        },
+        {
+          "name": "ieee754",
+          "version": "1.2.1",
+          "license": "BSD-3-Clause",
+          "homepage": ""
+        },
+        {
+          "name": "inherits",
+          "version": "2.0.4",
+          "license": "ISC",
+          "homepage": ""
+        },
+        {
+          "name": "readable-stream",
+          "version": "2.3.8",
+          "license": "MIT",
+          "homepage": ""
+        },
+        {
+          "name": "safe-buffer",
+          "version": "5.1.2",
+          "license": "MIT",
+          "homepage": "https://github.com/feross/safe-buffer"
+        },
+        {
+          "name": "string_decoder",
+          "version": "1.1.1",
+          "license": "MIT",
+          "homepage": "https://github.com/nodejs/string_decoder"
+        },
+        {
+          "name": "util-deprecate",
+          "version": "1.0.2",
+          "license": "MIT",
+          "homepage": "https://github.com/TooTallNate/util-deprecate"
+        },
+        {
+          "name": "once",
+          "version": "1.4.0",
+          "license": "ISC",
+          "homepage": ""
+        },
+        {
+          "name": "wrappy",
+          "version": "1.0.2",
+          "license": "ISC",
+          "homepage": "https://github.com/npm/wrappy"
+        },
+        {
+          "name": "mimic-response",
+          "version": "1.0.1",
+          "license": "MIT",
+          "homepage": ""
+        },
+        {
+          "name": "decompress-response",
+          "version": "6.0.0",
+          "license": "MIT",
+          "homepage": ""
+        },
+        {
+          "name": "simple-get",
+          "version": "4.0.1",
+          "license": "MIT",
+          "homepage": "https://github.com/feross/simple-get"
+        },
+        {
+          "name": "simple-concat",
+          "version": "1.0.1",
+          "license": "MIT",
+          "homepage": "https://github.com/feross/simple-concat"
+        },
+        {
+          "name": "strip-json-comments",
+          "version": "2.0.1",
+          "license": "MIT",
+          "homepage": ""
+        },
+        {
+          "name": "minimist",
+          "version": "1.2.8",
+          "license": "MIT",
+          "homepage": "https://github.com/minimistjs/minimist"
+        },
+        {
+          "name": "deep-extend",
+          "version": "0.6.0",
+          "license": "MIT",
+          "homepage": "https://github.com/unclechu/node-deep-extend"
+        },
+        {
+          "name": "ini",
+          "version": "1.3.8",
+          "license": "ISC",
+          "homepage": ""
+        },
+        {
+          "name": "rc",
+          "version": "1.2.8",
+          "license": "(BSD-2-Clause OR MIT OR Apache-2.0)",
+          "homepage": ""
+        },
+        {
+          "name": "github-from-package",
+          "version": "0.0.0",
+          "license": "MIT",
+          "homepage": "https://github.com/substack/github-from-package"
+        },
+        {
+          "name": "expand-template",
+          "version": "2.0.3",
+          "license": "(MIT OR WTFPL)",
+          "homepage": "https://github.com/ralphtheninja/expand-template"
+        },
+        {
+          "name": "napi-build-utils",
+          "version": "2.0.0",
+          "license": "MIT",
+          "homepage": "https://github.com/inspiredware/napi-build-utils#readme"
+        },
+        {
+          "name": "mkdirp-classic",
+          "version": "0.5.3",
+          "license": "MIT",
+          "homepage": "https://github.com/mafintosh/mkdirp-classic"
+        },
+        {
+          "name": "pump",
+          "version": "3.0.4",
+          "license": "MIT",
+          "homepage": ""
+        },
+        {
+          "name": "commander",
+          "version": "5.1.0",
+          "license": "MIT",
+          "homepage": ""
+        },
+        {
+          "name": "semver",
+          "version": "6.3.1",
+          "license": "ISC",
+          "homepage": ""
+        },
+        {
+          "name": "tunnel-agent",
+          "version": "0.6.0",
+          "license": "Apache-2.0",
+          "homepage": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "zhima",
+  "productName": "知脉",
+  "version": "3.1.8",
+  "description": "知脉",
+  "main": "./out/main/index.js",
+  "author": "知脉",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/prepare.mjs && electron-vite dev",
+    "start": "electron-vite preview",
+    "build:app": "node scripts/prepare.mjs && electron-vite build && node scripts/copy-pdfjs-out.mjs",
+    "build": "node scripts/prepare.mjs && electron-vite build && node scripts/copy-pdfjs-out.mjs && electron-builder --win --x64",
+    "rebuild": "electron-builder install-app-deps",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "postinstall": "node scripts/prepare.mjs",
+    "gen:licenses": "node scripts/gen-licenses.cjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "better-sqlite3": "11.10.0",
+    "jieba-wasm": "^2.4.0",
+    "katex": "^0.19.1",
+    "pdfjs-dist": "4.10.38",
+    "wink-lemmatizer": "^3.0.4"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.5",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.zhimai.desktop",
+    "productName": "知脉",
+    "copyright": "知脉",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/*.md",
+      "!**/{test,tests,__tests__,docs,doc,example,examples,benchmark,benchmarks}/**",
+      "!node_modules/jieba-wasm/pkg/{bundler,deno,web}/**",
+      "!node_modules/pdfjs-dist/{build,web,types,image_decoders,cmaps}/**",
+      "!node_modules/pdfjs-dist/legacy/{image_decoders,web}/**",
+      "!node_modules/katex/**"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**",
+      "node_modules/jieba-wasm/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "知脉",
+      "artifactName": "ZhiMai-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "知脉",
+      "uninstallDisplayName": "知脉",
+      "differentialPackage": false
+    },
+    "npmRebuild": false,
+    "extraResources": [],
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ]
+  }
+}

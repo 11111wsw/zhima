@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>知脉 ZHIMA · 创作里程碑</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2230; --sub:#5b6577;
+    --line:#e2e7f0; --brand:#2f6df6; --brand2:#7c4dff; --gold:#c8881f;
+    --ok:#1f9d5b; --warn:#d4760a; --bad:#d23a3a; --soft:#eef2fb;
+    --shadow:0 1px 3px rgba(20,30,60,.06),0 8px 28px rgba(20,30,60,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.65}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 80px}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#21305c 0%,#2f6df6 55%,#7c4dff 100%);
+    color:#fff;border-radius:0 0 26px 26px;padding:54px 34px 40px;margin:0 -22px 30px;
+    box-shadow:var(--shadow)}
+  .hero .kicker{font-size:13px;letter-spacing:.32em;opacity:.85;margin:0 0 10px}
+  .hero h1{font-size:40px;margin:0 0 6px;font-weight:800;letter-spacing:1px}
+  .hero .sub{font-size:15px;opacity:.92;margin:0;max-width:640px}
+  .hero .span{margin-top:18px;display:inline-flex;gap:10px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;font-size:12.5px}
+  /* Stat row */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-54px 0 34px}
+  .stat{background:var(--card);border-radius:16px;padding:18px 16px;box-shadow:var(--shadow);
+    text-align:center}
+  .stat .n{font-size:26px;font-weight:800;color:var(--brand);line-height:1.1}
+  .stat .n small{font-size:13px;color:var(--sub);font-weight:600}
+  .stat .l{font-size:12.5px;color:var(--sub);margin-top:6px}
+  /* Sections */
+  h2{font-size:20px;margin:38px 0 6px;padding-left:13px;position:relative}
+  h2::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;
+    background:linear-gradient(var(--brand),var(--brand2))}
+  .lead{color:var(--sub);font-size:14px;margin:0 0 16px}
+  /* Timeline */
+  .tl{position:relative;padding-left:30px;margin-top:8px}
+  .tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--brand),var(--line))}
+  .day{position:relative;margin:26px 0 14px}
+  .day::before{content:"";position:absolute;left:-25px;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand)}
+  .day .d{font-weight:800;font-size:16px}
+  .day .t{color:var(--sub);font-size:12.5px;margin-left:8px;font-weight:600}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+    margin:10px 0;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+  .m h3{margin:0 0 5px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+  .m .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;white-space:nowrap}
+  .tg-new{background:var(--ok)} .tg-fix{background:var(--warn)} .tg-refactor{background:var(--brand2)}
+  .tg-arch{background:var(--gold)} .tg-bug{background:var(--bad)}
+  .m p{margin:4px 0 0;font-size:13.3px;color:#344;line-height:1.6}
+  .m .k{color:var(--brand);font-weight:700}
+  /* Battles */
+  .battle{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--bad);
+    border-radius:11px;padding:14px 17px;margin:12px 0;box-shadow:var(--shadow)}
+  .battle h3{margin:0 0 6px;font-size:14.5px;color:var(--bad)}
+  .battle p{margin:4px 0;font-size:13.2px;color:#344}
+  .battle .fix{color:var(--ok);font-weight:600}
+  /* Principles */
+  .prin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .p{background:var(--soft);border-radius:12px;padding:13px 15px;font-size:13px}
+  .p b{color:var(--brand);display:block;margin-bottom:3px}
+  footer{margin-top:46px;text-align:center;color:var(--sub);font-size:12.5px;
+    border-top:1px dashed var(--line);padding-top:18px}
+  @media (max-width:680px){.stats{grid-template-columns:1fr 1fr}.prin{grid-template-columns:1fr}
+    .hero h1{font-size:30px}}
+  @media print{.hero{border-radius:0}.stats{margin-top:10px}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <p class="kicker">CREATION MILESTONES · 本地优先的医学学习软件</p>
+  <h1>知脉 ZHIMA</h1>
+  <p class="sub">从一行脚手架到可交付的离线医学记忆卡系统 —— 忆卡 YiKa 的诞生、爆发、淬炼与改名。一份写给自己的开发编年史。</p>
+  <div class="span">
+    <span class="chip">2026-10-30 → 11-01</span>
+    <span class="chip">Electron + React + SQLite</span>
+    <span class="chip">零网络请求 · 离线优先</span>
+    <span class="chip">v3.0.0</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n">22,231<small> 行</small></div><div class="l">自研源码（main / renderer / preload / scripts）</div></div>
+    <div class="stat"><div class="n">12<small> 包</small></div><div class="l">提示词驱动的需求包，全部落地</div></div>
+    <div class="stat"><div class="n">19<small> 次</small></div><div class="l">数据库 schema 迁移（user_version 1→19）</div></div>
+    <div class="stat"><div class="n">0<small> 次</small></div><div class="l">启动后的任何网络请求</div></div>
+    <div class="stat"><div class="n">114.7<small> MB</small></div><div class="l">最终安装包（经四轮减法瘦身）</div></div>
+    <div class="stat"><div class="n">48<small> 包</small></div><div class="l">随包第三方依赖，0 个传染性许可</div></div>
+  </div>
+
+  <h2>一句话定位</h2>
+  <p class="lead">一套把「教材 PDF / Anki 牌组」变成「可复习、可检索、可截图制卡」的本地记忆卡系统，从最初模仿 Anki，逐步长出自有的分章制卡、FSRS 调度、离线翻译、收藏与书目式阅读，最终定名为「知脉」。</p>
+
+  <h2>开发编年史</h2>
+  <div class="tl">
+
+    <div class="day"><span class="d">10-30</span><span class="t">从零交付</span></div>
+    <div class="m"><h3><span class="tag tg-new">新建</span>技术栈锁定 + M1/M2/M3 交付</h3>
+      <p>Electron 33.4.11 + React 18 + better-sqlite3 11.10 + pdfjs + jieba + electron-builder 全套跑通。攻克无 VS 工具链（靠 npmmirror 预编译 better-sqlite3）、无 GPU、safe-delete 闸门等本机环境陷阱。首版安装包 <span class="k">YiKa-1.0.0（108MB）</span> 出炉。</p></div>
+
+    <div class="day"><span class="d">10-31</span><span class="t">能力爆发 · 12 个提示词包全部实现</span></div>
+    <div class="m"><h3><span class="tag tg-new">新建</span>第二轮：收集 / 校验 / 目录 / 复习 / 数据安全</h3>
+      <p>新增收件箱 QuickCapture、三栏过审台、目录树+智能牌组、Review 重写（5 模式 / 断点续 / 撤销连击 / explain）、每小时备份与快照。schema 升到 <span class="k">user_version=2</span>。</p></div>
+    <div class="m"><h3><span class="tag tg-refactor">整改</span>界面三项 + 卡型 D8/D2 + 三强度 + D4/D5</h3>
+      <p>左侧导航 110px→86px、删营销味文案；卡型支持 basic/occlusion/mcq/table/case/audio；引入「看一遍 / 背一遍 / 考一遍」三强度；阅读器保存出处坐标；apkg 导入清洗 HTML、抽图、cloze 转挖空。</p></div>
+    <div class="m"><h3><span class="tag tg-new">新建</span>第四轮：统一作用域 + 归档 / leech / 错题 / 目标 / 碎片</h3>
+      <p>新增 scope（排除删除/暂停/leech）、courses（后移除）、leech 阈值诊断、error_events 四视图、每日目标、碎片时间收尾。</p></div>
+    <div class="m"><h3><span class="tag tg-new">新建</span>第五轮：KaTeX 公式渲染 + apkg 导出带 media</h3>
+      <p>手写公式扫描器，按需动态加载 KaTeX；导出重写，图片进 zip + media 索引，回导验证 6 卡 1 图无损。</p></div>
+    <div class="m"><h3><span class="tag tg-fix">修订</span>多轮反馈（7 项 + 8 项 + 20 项）</h3>
+      <p>评分键改为 Z/X/C/V；删除碎片/查重；导航改名（书架→牌组、收集→校验）；复习「看一遍」改 ←/→ 翻卡；牌组张数改用精确 COUNT；评分行 flex 均分。每轮都 tsc + 构建 + 实机零报错。</p></div>
+    <div class="m"><h3><span class="tag tg-new">新建</span>第八~十一轮：AI 接入 + 12 包冲刺收官</h3>
+      <p>接入可用户自填的 LLM（DeepSeek 实测通）；恢复图片功能；落地 21 术语归一 / 30 根因聚类 / 41 周报 / 25 干扰项工厂 / 22 出处反驳 / 37 费曼 / 39 多视角 / 26 笔记转卡 / 36 病例推理 / 16 打印复习册 / 28 共享牌组 / 19 可视化卡型——<span class="k">12 个提示词包全部完成</span>。</p></div>
+    <div class="m"><h3><span class="tag tg-new">产出</span>功能总览 PDF + 开源合规核查</h3>
+      <p>自研 22,231 行代码；扫描 app.asar 内 48 个 npm 包，MIT/ISC/Apache-2.0/BSD 全清白，零 GPL/AGPL/MPL。产出《原创性说明与第三方组件清单》，应用内「关于→开源许可」可查。</p></div>
+    <div class="m"><h3><span class="tag tg-fix">修复</span>第十四~十六轮：anki 修复 + 三强度 + 考一遍 + 导图 + 续接</h3>
+      <p>修「只显示来源不显示答案」（4831 张卡修 0 跳过）；考一遍改 AI 四选一 + 不熟悉标记；新增关键词导图；错题批量删除、复习 24h 续接、考试交互优化、阅读页改右键菜单、窗口锁 16:9。</p></div>
+
+    <div class="day"><span class="d">11-01</span><span class="t">淬炼 · 砍功能、改名、修硬伤</span></div>
+    <div class="m"><h3><span class="tag tg-refactor">取舍</span>第十一轮收尾：砍 OCR + 中文医学文本</h3>
+      <p>用户确定 OCR 没必要 → 完整移除 ocr.ts、llm 的 vision 分支。新增 chapters.ts 按页首标题分章、meddict.ts 灌 470 条医学词条进 jieba，长医学名词成整词。首页「今日到期」改「今日目标」。</p></div>
+    <div class="m"><h3><span class="tag tg-bug">硬伤</span>打包版双击秒退根因修复</h3>
+      <p>本机无 GPU，Chromium GPU 进程反复崩导致 FATAL 带走整个程序；GUI stub 又不接受命令行参数。修复：<span class="k">appendSwitch('in-process-gpu')</span> 把 GPU 并入主进程，加崩溃留痕到 crash.log。从此双击即开。</p></div>
+    <div class="m"><h3><span class="tag tg-refactor">改名</span>第十一轮 7 项 + 改名「知脉 ZHIMA 3.0.0」+ 11 条</h3>
+      <p>侧栏精简到 10 项、首页双轨进度（只认考一遍答对）、内置样例随包导入（幂等）、自定义壁纸。产品由 YiKa 改名 <span class="k">知脉 ZHIMA 3.0.0</span>：删全部 AI 模块但保留离线翻译词表、加收藏、阅读改两段式书目页、快捷入口随机化（空校验箱不显示）。数据目录 YiKa→Zhima 自动迁移。</p></div>
+    <div class="m"><h3><span class="tag tg-fix">修复</span>第二轮 11 条：设置移底 / 周报口径 / 做题收藏 / 四档间隔 / 许可卡死</h3>
+      <p>周报「学了 N 张」原来把答错也算进去（162 条仅 2 条 counted），改为统一口径；FSRS 同日 R≈1 导致四档全「1 天」，加档位下限；许可清单 48 行把弹窗顶出屏幕，补 max-height + 滚动区。</p></div>
+    <div class="m"><h3><span class="tag tg-bug">自查</span>第三轮：自行审计挖出 4 类真 bug</h3>
+      <p>① 删卡是硬删除，<span class="k">166 条 review_log 里 109 条指向幽灵卡</span>，统计被污染；② 撤销不回退错题事件/不熟悉/leech；③ 僵尸复习会话半个月仍被「续接」，加 RESUME_WINDOW=24h；④ 牌组「到期」把新卡算进去。全部 JOIN cards 修正。</p></div>
+    <div class="m"><h3><span class="tag tg-refactor">减法</span>第四~六轮：清死接口 / 断网 / 清孤儿 / 修错位</h3>
+      <p>删掉 66 个无入口 IPC（handler 192→124），llm.ts 由 268 行缩到 70 行，<span class="k">程序彻底不再发起任何网络请求</span>；迁移 v18 清孤儿、v19 删模板/术语表；修「考一遍」静默退回自评的回归；修设置图标左移错位。安装包 117.6→114.7MB。</p></div>
+    <div class="m"><h3><span class="tag tg-new">新建</span>第七轮：阅读缩略图目录 + 分节角标 + 页码输入 + 打包翻车修复</h3>
+      <p>阅读页加可折叠缩略图轨道（懒加载前后各 6 页、离屏渲染预热、离开释放）；分节制卡后侧栏角标实时更新；修「页码框改不动起始页」的真 bug。打包时发现某次 asar <span class="k">整个缺 out/renderer</span> 导致安装后白屏，从此打包前后都校验 asar 头。</p></div>
+
+  </div>
+
+  <h2>四场硬仗</h2>
+  <p class="lead">这趟开发里最值得记下的，不是加了多少功能，而是几个差点把交付搞砸的底层坑。</p>
+
+  <div class="battle">
+    <h3>① 打包版双击秒退 · GPU 崩溃</h3>
+    <p>开发时一直靠命令行 <code>--disable-gpu</code> 偷跑，打包后的 GUI 程序不认任何参数，本机无 GPU 让 Chromium GPU 进程反复崩、FATAL 带走全进程。</p>
+    <p class="fix">修复：主进程顶部 appendSwitch('in-process-gpu') + disable-gpu，把 GPU 并入主进程；加 uncaughtException 写 crash.log。</p>
+  </div>
+  <div class="battle">
+    <h3>② 安装后白屏 · asar 缺了整个渲染层</h3>
+    <p>一次打出来的 app.asar 里完全没有 out/renderer，启动后窗口纯白（chrome-error://chromewebdata），冒烟脚本能起进程却页面全空。</p>
+    <p class="fix">修复：打包前后都解析 asar 头（前 16 字节取 header size）确认 out/renderer/{assets,index.html,pdfjs} 都在，缺则拒绝发布。</p>
+  </div>
+  <div class="battle">
+    <h3>③ 统计被「幽灵行」污染</h3>
+    <p>删卡是硬删除，review_log / error_events 不跟着走。166 条复习记录里 109 条指向已删卡，周报「本周复习 160 次」大半是幽灵，错题本头部写「16 张」列表却只有 4 张。</p>
+    <p class="fix">修复：所有统计查询 JOIN cards，口径对齐列表；新增 purgeCardDependents() 删卡时清掉相关孤儿行。</p>
+  </div>
+  <div class="battle">
+    <h3>④ 断网后「考一遍」静默退化</h3>
+    <p>把 LLM 彻底停掉后，needApi 误判恒为 true，复习页在无网络时悄悄退回「自评对错」，四选一消失——用户根本不知道功能被降级了。</p>
+    <p class="fix">修复：needApi 语义改为 ready===0（本地规则一张都出不了才算没题），UI 恢复四选一。</p>
+  </div>
+
+  <h2>沉淀下来的几条铁律</h2>
+  <div class="prin">
+    <div class="p"><b>离线优先</b>首次启动零网络请求；AI 能力全部移除，划词翻译走本地词表直译。</div>
+    <div class="p"><b>统计量统一口径</b>「学了多少」只认 review_log.counted=1（考一遍答对），首页与周报一致。</div>
+    <div class="p"><b>数据目录不硬换</b>YiKa→Zhima 走 renameSync 迁移，绝不硬编码新路径让用户以为数据丢了。</div>
+    <div class="p"><b>删 IPC 三处同步</b>ipc/ipc2 + preload + api.ts 一起动，且要搜 channel 名与方法名两种形态（跨行写法会漏）。</div>
+    <div class="p"><b>清理测试数据看标识</b>只按自己操作产生的唯一标识删，绝不用时间窗口，否则会误删用户同期数据。</div>
+    <div class="p"><b>弹窗必须可滚动</b>.modal / .r-modal 保持 max-height + 滚动区，否则长内容顶出屏幕像「卡死」。</div>
+  </div>
+
+  <footer>
+    知脉 ZHIMA 3.0.0 · 本地优先的医学学习软件 · 开发编年史基于 2026-10-30 → 11-01 的工作记录整理<br/>
+    项目根：C:\Users\31508\WorkBuddy\2026-10-30-22-55-30 · 完整交接见 HANDOFF.md
+  </footer>
+</div>
+</body>
+</html>

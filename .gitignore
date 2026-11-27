@@ -1,0 +1,12 @@
+node_modules/
+out/
+release/
+release2/
+.prebuild/
+.shots/
+.vite-check.mjs
+*.log
+samples/*.apkg
+.DS_Store
+
+src/renderer/src/katex/
